@@ -2,7 +2,17 @@ name = "firsat-radari"
 main = "worker.mjs"
 compatibility_date = "2026-11-25"
 workers_dev = true
+preview_urls = false
 [browser]
 binding = "BROWSER"
 [ai]
 binding = "AI"
+
+
+[[durable_objects.bindings]]
+name = "OWNER"
+class_name = "RadarOwner"
+
+[[migrations]]
+tag = "owner-v1"
+new_sqlite_classes = ["RadarOwner"]
